@@ -1,0 +1,11 @@
+Model Information:
+* title:	Target Bnc bike fighter
+* source:	https://sketchfab.com/3d-models/target-bnc-bike-fighter-86bc7638c3e64d47b77b416106953da2
+* author:	Kae Games Official (https://sketchfab.com/kaelynb475)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Target Bnc bike fighter" (https://sketchfab.com/3d-models/target-bnc-bike-fighter-86bc7638c3e64d47b77b416106953da2) by Kae Games Official (https://sketchfab.com/kaelynb475) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

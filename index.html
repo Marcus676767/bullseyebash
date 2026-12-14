@@ -1,0 +1,133 @@
+<!doctype html> <!-- tells the browser this is modern HTML5 -->
+<html lang="en"> <!-- root element, page language is English -->
+  <head> <!-- page setup: metadata and scripts -->
+    <meta charset="UTF-8" /> <!-- use UTF-8 text encoding -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- sizes the page correctly on mobile/headset browsers -->
+    <title>vite-project</title> <!-- text shown on the browser tab -->
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script> <!-- loads the A-Frame VR library -->
+    <script src="main.js" defer></script><!-- loads the main JavaScript file, after the HTML is parsed -->
+  </head> <!-- end of head -->
+  <body> <!-- the visible page -->
+       
+<audio
+  id="carnivalMusic"
+  src="./Music/carnival-music.mp3"
+  preload="auto"
+  loop>
+</audio>
+<audio id="winAudio" src="./sounds/yay.mp3" preload="auto"></audio> <!-- the sound played when the player wins -->
+    <a-scene xr-mode-ui="XRMode: vr" game="total: 3"> <!-- the A-Frame scene; shows only the VR button -->
+
+      <a-assets> <!-- files loaded once and reused -->
+        <a-asset-item id="duck" src="/prize1/duck.glb"></a-asset-item> <!-- 3D model of a duck loaded from the public folder -->
+        <a-asset-item id="monkey" src="/prize2/monkey.glb"></a-asset-item> <!-- 3D model of a monkey loaded from the public folder -->
+        <a-asset-item id="pokemon" src="/prize3/pokemon.glb"></a-asset-item> <!-- 3D model of a pokemon loaded from the public folder -->
+        <a-asset-item id="target" src="/target/scene.gltf"></a-asset-item> <!-- 3D model of a target loaded from the public folder -->
+        <img id="wood" src="./wood.jpg"> <!-- wood texture for the stall -->
+      </a-assets> <!-- end of assets -->
+
+       <a-entity sky-scene></a-entity> <!-- painted sky with clouds, plus flying birds -->
+
+      <!-- Floor -->
+            <a-plane grass-texture position="0 0 0" rotation="-90 0 0" width="40" height="40" color="#ffffff"></a-plane> <!-- 40x40m grass floor, rotated flat -->
+
+      <!-- Player rig: left stick = walk, right stick = snap turn. WASD + mouse on desktop. -->
+      <a-entity id="rig" locomotion> <!-- container for everything the player owns; locomotion moves this -->
+        <a-entity camera look-controls wasd-controls="acceleration: 40" position="0 1.6 0"></a-entity> <!-- the player's eyes: 1.6m high, mouse look, and WASD movement on desktop -->
+
+        <!-- Controllers with laser pointers: point, hold trigger to grab, release to throw -->
+        <a-entity laser-controls="hand: left" raycaster="objects: .throwable, .prize, .button; far: 10" grabber></a-entity> <!-- left controller: laser, only hits .throwable objects up to 6m, can grab -->
+        <a-entity laser-controls="hand: right" raycaster="objects: .throwable, .prize, .button; far: 10" grabber></a-entity> <!-- right controller: same setup -->
+      </a-entity> <!-- end of rig -->
+
+      <!-- Stall: everything inside is positioned relative to the stall -->
+      <a-entity id="stall" position="0 0 -3">
+                <a-box class="solid" src="#wood" repeat="3 1" position="0 1.25 -3" width="3" height="2.5" depth="0.1"></a-box> <!-- back wall -->
+        <a-box class="solid" src="#wood" repeat="3 1" position="0 1 0.3" width="3" height="0.1" depth="0.6"></a-box> <!-- counter top -->
+        <a-box class="solid" src="#wood" repeat="3 1" position="0 0.5 0.55" width="3" height="1" depth="0.1"></a-box> <!-- counter wall -->
+        <a-box class="solid" src="#wood" repeat="3 1" position="-1.5 1.25 -1.5" width="0.2" height="2.5" depth="3"></a-box> <!-- left post -->
+        <a-box class="solid" src="#wood" repeat="3 1" position="1.5 1.25 -1.5" width="0.15" height="2.5" depth="3"></a-box> <!-- right post -->
+        <a-box class="solid" src="#wood" repeat="3 1" position="0 2.55 -1.5" width="3.4" height="0.1" depth="3"></a-box> <!-- roof -->
+        <a-box class="solid" color="#d9b382" position="0 0.45 -2.7" width="2.8" height="0.1" depth="0.6"></a-box> <!-- shelf 1 (bottom) -->
+        <a-box class="solid" color="#d9b382" position="0 1.2 -2.7" width="2.8" height="0.1" depth="0.6"></a-box> <!-- shelf 2 (middle) -->
+        <a-box class="solid" color="#d9b382" position="0 1.9 -2.7" width="2.8" height="0.1" depth="0.6"></a-box> <!-- shelf 3 (top) -->
+
+        <a-entity gltf-model="#target" target-hit position="0 1.55 -2.7" scale="0.3 0.3 0.3"></a-entity> <!-- target on the middle shelf -->
+        <a-entity gltf-model="#target" target-hit position="1 1.55 -2.7" scale="0.3 0.3 0.3"></a-entity> <!-- target on the middle shelf right side -->
+        <a-entity gltf-model="#target" target-hit position="-1 1.55 -2.7" scale="0.3 0.3 0.3"></a-entity> <!-- target on the middle shelf left side -->
+
+        <a-entity gltf-model="#target" target-hit position="0 0.85 -2.7" scale="0.3 0.3 0.3"></a-entity> <!-- target on the bottom shelf -->
+        <a-entity gltf-model="#target" target-hit position="1 0.85 -2.7" scale="0.3 0.3 0.3"></a-entity> <!-- target on the bottom shelf right side -->
+        <a-entity gltf-model="#target" target-hit position="-1 0.85 -2.7" scale="0.3 0.3 0.3"></a-entity> <!-- target on the bottom shelf left side -->
+                     <a-entity position="2.35 1.7 0.3" rotation="0 -35 0"> <!-- scoreboard on its own post, to the right of the stall -->
+          <a-box color="#8B5A2B" position="0 -1.075 -0.03" width="0.1" height="1.25" depth="0.1"></a-box> <!-- wooden post -->
+          <a-box color="#f1c40f" position="0 0 0" width="1.4" height="1.05" depth="0.05"></a-box> <!-- yellow frame -->
+          <a-box color="#101820" position="0 0 0.03" width="1.3" height="0.95" depth="0.04"></a-box> <!-- dark panel -->
+          <a-text id="score" value="Targets: 0 / 3" position="0 0.33 0.06" align="center" wrap-count="18" color="#f5f5f5" width="1.2"></a-text> <!-- score sign, wraps onto two lines for long messages -->
+          <a-text value="TIME" position="-0.45 -0.15 0.06" align="center" color="#95a5a6" width="1.4"></a-text> <!-- small "TIME" caption -->
+          <a-text id="timer" value="30" position="0.15 -0.15 0.06" align="center" color="#2ecc71" width="8"></a-text> <!-- big timer digits -->
+        </a-entity> <!-- end of scoreboard -->
+                <a-entity push-button="action: balls; color: #27ae60; label: BALLS" position="0.65 1.05 0.3"></a-entity> <!-- reset balls button (green) -->
+        <a-entity push-button="action: mode; color: #f39c12; label: HARD; labelId: modelabel" position="1.0 1.05 0.3"></a-entity> <!-- easy/hard mode button (orange) -->
+        <a-entity push-button="action: game; color: #c0392b; label: GAME" position="1.35 1.05 0.3"></a-entity> <!-- reset game button (red) -->
+         <a-box color="#f1c40f" position="0 2.95 0.05" width="2.8" height="0.7" depth="0.1"></a-box> <!-- sign board -->
+        <a-text value="KNOCK 'EM DOWN" position="0 2.95 0.12" align="center" color="#c0392b" width="5"></a-text> <!-- sign text -->
+
+        <a-sphere position="-1.4 3.4 0.1" radius="0.05" color="#ffe066" material="shader: flat"></a-sphere> <!-- string light -->
+        <a-sphere position="-1.0 3.4 0.1" radius="0.05" color="#ffe066" material="shader: flat"></a-sphere>
+        <a-sphere position="-0.6 3.4 0.1" radius="0.05" color="#ffe066" material="shader: flat"></a-sphere>
+        <a-sphere position="-0.2 3.4 0.1" radius="0.05" color="#ffe066" material="shader: flat"></a-sphere>
+        <a-sphere position="0.2 3.4 0.1" radius="0.05" color="#ffe066" material="shader: flat"></a-sphere>
+        <a-sphere position="0.6 3.4 0.1" radius="0.05" color="#ffe066" material="shader: flat"></a-sphere>
+        <a-sphere position="1.0 3.4 0.1" radius="0.05" color="#ffe066" material="shader: flat"></a-sphere>
+        <a-sphere position="1.4 3.4 0.1" radius="0.05" color="#ffe066" material="shader: flat"></a-sphere>
+      </a-entity> <!-- end of stall -->
+      <!-- outside area -->
+          <a-ring position="0 0.02 -4" rotation="-90 0 0" radius-inner="5" radius-outer="7" segments-theta="48" color="#d9b382"></a-ring> <!-- circular dirt path -->
+        <!-- Ferris wheel -->
+    <a-entity id="wheel" position="0 5.5 -18"> <!-- ferris wheel; the hub is 5.5m up -->
+      <a-box color="#7f8c8d" position="-1 -2.7 0" rotation="0 0 -12" width="0.2" height="5.6" depth="0.2"></a-box> <!-- left leg -->
+      <a-box color="#7f8c8d" position="1 -2.7 0" rotation="0 0 12" width="0.2" height="5.6" depth="0.2"></a-box> <!-- right leg -->
+      <a-entity ferris-wheel="speed: 8"> <!-- the part that spins -->
+        <a-torus radius="4" radius-tubular="0.08" color="#ffffff" segments-tubular="48"></a-torus> <!-- rim -->
+        <a-box color="#e74c3c" width="8" height="0.08" depth="0.08" rotation="0 0 0"></a-box> <!-- spokes -->
+        <a-box color="#e74c3c" width="8" height="0.08" depth="0.08" rotation="0 0 45"></a-box>
+        <a-box color="#e74c3c" width="8" height="0.08" depth="0.08" rotation="0 0 90"></a-box>
+        <a-box color="#e74c3c" width="8" height="0.08" depth="0.08" rotation="0 0 135"></a-box>
+        <a-box class="cabin" color="#f1c40f" position="4 0 0" width="0.8" height="0.6" depth="0.6"></a-box> <!-- cabins -->
+        <a-box class="cabin" color="#e74c3c" position="2.83 2.83 0" width="0.8" height="0.6" depth="0.6"></a-box>
+        <a-box class="cabin" color="#f1c40f" position="0 4 0" width="0.8" height="0.6" depth="0.6"></a-box>
+        <a-box class="cabin" color="#e74c3c" position="-2.83 2.83 0" width="0.8" height="0.6" depth="0.6"></a-box>
+        <a-box class="cabin" color="#f1c40f" position="-4 0 0" width="0.8" height="0.6" depth="0.6"></a-box>
+        <a-box class="cabin" color="#e74c3c" position="-2.83 -2.83 0" width="0.8" height="0.6" depth="0.6"></a-box>
+        <a-box class="cabin" color="#f1c40f" position="0 -4 0" width="0.8" height="0.6" depth="0.6"></a-box>
+        <a-box class="cabin" color="#e74c3c" position="2.83 -2.83 0" width="0.8" height="0.6" depth="0.6"></a-box>
+      </a-entity>
+    </a-entity>
+    <!--end of ferris wheel-->
+    <!-- other stalls-->
+         <!--end of ferris wheel-->
+    <!-- other stalls-->
+    <a-entity decor-stall="color: #2e86c1" position="0 0 4" rotation="0 180 0"></a-entity> <!-- behind the player -->
+    <a-entity decor-stall="color: #27ae60" position="5.66 0 1.66" rotation="0 225 0"></a-entity>
+    <a-entity decor-stall="color: #8e44ad" position="8 0 -4" rotation="0 270 0"></a-entity>
+    <a-entity decor-stall="color: #e67e22" position="5.66 0 -9.66" rotation="0 315 0"></a-entity>
+    <a-entity decor-stall="color: #c0392b" position="0 0 -12" rotation="0 0 0"></a-entity>
+    <a-entity decor-stall="color: #16a085" position="-5.66 0 -9.66" rotation="0 45 0"></a-entity>
+    <a-entity decor-stall="color: #f39c12" position="-8 0 -4" rotation="0 90 0"></a-entity>
+    <a-entity decor-stall="color: #d81b60" position="-5.66 0 1.66" rotation="0 135 0"></a-entity>
+
+    <!-- Prizes ... -->
+
+      <!-- Prizes: every prize that the player can win is here -->
+            <a-entity class="prize" visible="false" id="prize-duck" gltf-model="#duck" position="0 1.93 -5.5" scale="5 5 5"></a-entity> <!-- duck prize, hidden until you win -->
+      <a-entity class="prize" visible="false" id="prize-monkey" gltf-model="#monkey" position="1 1.96 -5.5" scale="0.03 0.03 0.03" rotation="0 -90 0"></a-entity> <!-- monkey prize, hidden until you win -->
+      <a-entity class="prize" visible="false" id="prize-pokemon" gltf-model="#pokemon" position="-1 2.1 -5.5" scale="0.3 0.3 0.3" rotation="0 180 0"></a-entity> <!-- pokemon prize, hidden until you win -->
+    <!-- balls to throw at targets-->
+    <a-sphere class="throwable ball" throwable="halfHeight: 0.12" position="-0.4 1.3 -2.7" radius="0.12" color="#EF2D5E"></a-sphere> <!-- ball 1 to throw -->
+    <a-sphere class="throwable ball" throwable="halfHeight: 0.12" position="0 1.3 -2.7" radius="0.12" color="#EF2D5E"></a-sphere> <!-- ball 2 to throw -->
+    <a-sphere class="throwable ball" throwable="halfHeight: 0.12" position="0.4 1.3 -2.7" radius="0.12" color="#EF2D5E"></a-sphere> <!-- ball 3 to throw -->
+
+    </a-scene> <!-- end of scene -->
+  </body> <!-- end of body -->
+</html> <!-- end of page 67 -->

@@ -4,26 +4,26 @@
     <meta charset="UTF-8" /> <!-- use UTF-8 text encoding -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- sizes the page correctly on mobile/headset browsers -->
     <title>vite-project</title> <!-- text shown on the browser tab -->
-    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script> <!-- loads the A-Frame VR library --><!-- loads the main JavaScript file, after the HTML is parsed -->
-    <script type="module" crossorigin src="./assets/index-DAcq6gzk.js"></script>
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script> <!-- loads the A-Frame VR library -->
+   <script src="main.js" defer></script>
   </head> <!-- end of head -->
   <body> <!-- the visible page -->
        
 <audio
   id="carnivalMusic"
-  src="./Music/carnival-music.mp3"
+    src="Music/carnival-music.mp3"
   preload="auto"
   loop>
 </audio>
-<audio id="winAudio" src="./sounds/yay.mp3" preload="auto"></audio> <!-- the sound played when the player wins -->
+<audio id="winAudio" src="sounds/yay.mp3" preload="auto"></audio> <!-- the sound played when the player wins -->
     <a-scene xr-mode-ui="XRMode: vr" game="total: 3"> <!-- the A-Frame scene; shows only the VR button -->
 
       <a-assets> <!-- files loaded once and reused -->
-        <a-asset-item id="duck" src="/prize1/duck.glb"></a-asset-item> <!-- 3D model of a duck loaded from the public folder -->
-        <a-asset-item id="monkey" src="/prize2/monkey.glb"></a-asset-item> <!-- 3D model of a monkey loaded from the public folder -->
-        <a-asset-item id="pokemon" src="/prize3/pokemon.glb"></a-asset-item> <!-- 3D model of a pokemon loaded from the public folder -->
-        <a-asset-item id="target" src="/target/scene.gltf"></a-asset-item> <!-- 3D model of a target loaded from the public folder -->
-        <img id="wood" src="./wood.jpg"> <!-- wood texture for the stall -->
+        <a-asset-item id="duck" src="prize1/duck.glb"></a-asset-item>
+<a-asset-item id="monkey" src="prize2/monkey.glb"></a-asset-item>
+<a-asset-item id="pokemon" src="prize3/pokemon.glb"></a-asset-item>
+<a-asset-item id="target" src="target/scene.gltf"></a-asset-item>
+<img id="wood" src="wood.jpg">
       </a-assets> <!-- end of assets -->
 
        <a-entity sky-scene></a-entity> <!-- painted sky with clouds, plus flying birds -->
@@ -67,7 +67,7 @@
           <a-text value="TIME" position="-0.45 -0.15 0.06" align="center" color="#95a5a6" width="1.4"></a-text> <!-- small "TIME" caption -->
           <a-text id="timer" value="30" position="0.15 -0.15 0.06" align="center" color="#2ecc71" width="8"></a-text> <!-- big timer digits -->
         </a-entity> <!-- end of scoreboard -->
-                <a-entity push-button="action: balls; color: #27ae60; label: BALLS" position="0.65 1.05 0.3"></a-entity> <!-- reset balls button (green) -->
+        
         <a-entity push-button="action: mode; color: #f39c12; label: HARD; labelId: modelabel" position="1.0 1.05 0.3"></a-entity> <!-- easy/hard mode button (orange) -->
         <a-entity push-button="action: game; color: #c0392b; label: GAME" position="1.35 1.05 0.3"></a-entity> <!-- reset game button (red) -->
          <a-box color="#f1c40f" position="0 2.95 0.05" width="2.8" height="0.7" depth="0.1"></a-box> <!-- sign board -->

@@ -36,8 +36,8 @@
         <a-entity camera look-controls wasd-controls="acceleration: 40" position="0 1.6 0"></a-entity> <!-- the player's eyes: 1.6m high, mouse look, and WASD movement on desktop -->
 
         <!-- Controllers with laser pointers: point, hold trigger to grab, release to throw -->
-        <a-entity laser-controls="hand: left" raycaster="objects: .throwable, .prize, .button; far: 10" grabber></a-entity> <!-- left controller: laser, only hits .throwable objects up to 6m, can grab -->
-        <a-entity laser-controls="hand: right" raycaster="objects: .throwable, .prize, .button; far: 10" grabber></a-entity> <!-- right controller: same setup -->
+                <a-entity laser-controls="hand: left" raycaster="objects: .throwable, .prize, .button; far: 1.5" grabber></a-entity> <!-- left controller: short laser, can grab -->
+        <a-entity laser-controls="hand: right" raycaster="objects: .throwable, .prize, .button; far: 1.5" grabber></a-entity> <!-- right controller: same setup -->
       </a-entity> <!-- end of rig -->
 
       <!-- Stall: everything inside is positioned relative to the stall -->

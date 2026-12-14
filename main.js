@@ -89,6 +89,7 @@ AFRAME.registerComponent('grabber', { // defines the "grabber" component
       } // end of prize picking
       const hits = this.el.components.raycaster.intersectedEls; // list of objects the laser is currently pointing at
             const target = hits.find(e => e.components.throwable && !(e.classList.contains('ball') && e.object3D.position.z < -3.0)); // grabbable, but balls past the counter are out of reach
+            if (target) { // only if we found something grabbable
         this.held = target; // remember what we're holding
         target.components.throwable.grab(this.el); // tell the object to follow this controller
              if (game && target.classList.contains('ball')) game.startTimer(); // the first ball picked up starts the clock

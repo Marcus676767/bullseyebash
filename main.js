@@ -23,7 +23,8 @@ AFRAME.registerComponent('locomotion', { // defines a new component called locom
     return { x: Math.abs(x) > dz ? x : 0, y: Math.abs(y) > dz ? y : 0 }; // zero out tiny values, keep real input
   }, // end of stick
   tick: function (time, delta) { // runs every frame; delta = ms since last frame
-    const session = this.el.sceneEl.renderer.xr.getSession(); // gets the active VR session (null if not in VR)
+        const xr = this.el.sceneEl.renderer && this.el.sceneEl.renderer.xr; // the VR system (missing on iPhones)
+    const session = xr && typeof xr.getSession === 'function' ? xr.getSession() : null; // the active VR session, or null if not in VR / not supported
     if (!session || !this.camEl) return; // do nothing outside VR or if no camera was found
     const dt = Math.min(delta / 1000, 0.05); // frame time in seconds, capped so lag spikes don't cause big jumps
     const rig = this.el.object3D; // the rig's 3D object; moving it moves camera and controllers together

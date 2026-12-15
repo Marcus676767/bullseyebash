@@ -1,3 +1,19 @@
+<script>
+  // Shows any error on screen (for testing on iPhone) - remove when fixed
+  window.addEventListener('error', function (e) {
+    var t = e.target || {};
+    var msg = e.message ? e.message + ' @ ' + (e.filename || '') + ':' + (e.lineno || '')
+                        : 'Could not load: ' + (t.src || t.href || t.tagName);
+    var box = document.getElementById('errbox');
+    if (!box) {
+      box = document.createElement('pre');
+      box.id = 'errbox';
+      box.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;margin:0;padding:10px;background:#fff;color:#c00;font:13px monospace;white-space:pre-wrap';
+      document.documentElement.appendChild(box);
+    }
+    box.textContent += msg + '\n';
+  }, true);
+</script>
 <!doctype html> <!-- tells the browser this is modern HTML5 -->
 <html lang="en"> <!-- root element, page language is English -->
   <head> <!-- page setup: metadata and scripts -->
